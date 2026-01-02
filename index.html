@@ -30,13 +30,13 @@
     </nav>
 
     <!-- Hero Section -->
+
     <section id="home" class="hero">
       <div class="hero-overlay"></div>
-      <div class="hero-content">
+      <div class="hero-content" style="padding-top: 150px">
         <h1 class="vintage-title">Dhiya' & Naurah</h1>
         <p class="subtitle">The Beginning of Our Story</p>
         <p class="hero-quote">"In the early pages of our story, where every moment was a promise"</p>
-        <!-- Add this in hero section -->
         <div class="together-counter">
           <i class="fas fa-heart"></i>
           <div class="counter-display" id="togetherCounter">
@@ -45,10 +45,11 @@
             <span class="counter-number">00</span>
             <span class="counter-label">Hours</span>
             <span class="counter-number">00</span>
-            <span class="counter-label">Minutes</span>
+            <span class="counter-label">Min</span>
           </div>
           <p class="counter-subtitle">Since October 23, 2025</p>
         </div>
+
         <div class="scroll-indicator">
           <span>Scroll to begin</span>
           <i class="fas fa-chevron-down"></i>
@@ -1095,36 +1096,58 @@
     <section class="ldr-map-section">
       <div class="section-header">
         <h2 class="section-title">Distance Conquered</h2>
-        <p class="section-subtitle">From Magetan to Cilegon, our love remained constant</p>
+        <p class="section-subtitle">Mission Status: Complete</p>
       </div>
 
-      <div class="map-container">
-        <div class="map-visual">
-          <!-- Map points -->
-          <div class="map-point cilegon">
-            <i class="fas fa-map-marker-alt"></i>
-            <span class="map-label">Cilegon</span>
+      <div class="complex-map-container">
+        <div class="location-card cilegon-card">
+          <div class="loc-header">
+            <span class="airport-code">CLG</span>
+            <span class="loc-name">Cilegon, Banten</span>
           </div>
-
-          <div class="map-line">
-            <div class="map-dot" style="--i: 1"></div>
-            <div class="map-dot" style="--i: 2"></div>
-            <div class="map-dot" style="--i: 3"></div>
-            <div class="map-dot" style="--i: 4"></div>
-            <div class="map-dot" style="--i: 5"></div>
-            <div class="map-dot" style="--i: 6"></div>
+          <div class="loc-img-box">
+            <div class="loc-overlay"></div>
+            <img src="https://images.unsplash.com/photo-1575883395205-1815dc3df4ce?auto=format&fit=crop&w=400&q=80" alt="Cilegon" />
           </div>
+          <div class="loc-coords">
+            <i class="fas fa-location-arrow"></i>
+            <span>6.0174° S, 106.0538° E</span>
+          </div>
+          <div class="loc-tag">Home</div>
+        </div>
 
-          <div class="map-point magetan">
-            <i class="fas fa-map-marker-alt"></i>
-            <span class="map-label">Magetan</span>
+        <div class="map-visualization">
+          <div class="radar-scan"></div>
+          <svg class="flight-path-svg" viewBox="0 0 300 100" preserveAspectRatio="none">
+            <path class="path-line" d="M 10 80 Q 150 10 290 80" fill="none" stroke="rgba(157,78,221,0.3)" stroke-width="2" stroke-dasharray="5,5" />
+            <path class="path-progress" d="M 10 80 Q 150 10 290 80" fill="none" stroke="var(--genz-purple)" stroke-width="3" />
+            <g class="plane-icon">
+              <path d="M290 80 L 280 75 L 280 85 Z" fill="var(--genz-purple)" />
+              <circle cx="290" cy="80" r="4" fill="var(--genz-yellow)" />
+            </g>
+          </svg>
+
+          <div class="distance-badge">
+            <span class="dist-label">Distance Remaining</span>
+            <span class="dist-value">0 KM</span>
+            <span class="dist-status">TOGETHER</span>
           </div>
         </div>
 
-        <div class="map-quote">
-          <i class="fas fa-quote-left"></i>
-          <p>"Distance tried to keep us apart, but love kept us closer."</p>
-          <i class="fas fa-quote-right"></i>
+        <div class="location-card magetan-card">
+          <div class="loc-header">
+            <span class="airport-code">MGT</span>
+            <span class="loc-name">Magetan, East Java</span>
+          </div>
+          <div class="loc-img-box">
+            <div class="loc-overlay"></div>
+            <img src="https://images.unsplash.com/photo-1596423521258-392070c0c092?auto=format&fit=crop&w=400&q=80" alt="Magetan" />
+          </div>
+          <div class="loc-coords">
+            <i class="fas fa-location-arrow"></i>
+            <span>7.6499° S, 111.3329° E</span>
+          </div>
+          <div class="loc-tag">Base</div>
         </div>
       </div>
     </section>
@@ -1144,6 +1167,7 @@
     </footer>
 
     <script src="script.js"></script>
+
     <!-- LDR Conquered Popup -->
     <div class="ldr-popup" id="ldrPopup">
       <div class="popup-content">

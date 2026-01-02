@@ -162,6 +162,7 @@ body {
 
 /* Hero Section */
 .hero {
+  padding-top: 80px;
   height: 100vh;
   display: flex;
   flex-direction: column;
@@ -172,6 +173,7 @@ body {
   position: relative;
   background: linear-gradient(135deg, var(--vintage-beige) 0%, var(--vintage-pink) 50%, var(--vintage-blue) 100%);
   overflow: hidden;
+  min-height: 700px;
 }
 
 .hero-overlay {
@@ -210,6 +212,16 @@ body {
 .scroll-indicator i {
   font-size: 1.5rem;
   color: var(--genz-purple);
+}
+
+@keyframes blinkCursor {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: var(--genz-purple);
+  }
 }
 
 @keyframes bounce {
@@ -3553,5 +3565,151 @@ body {
 
   .popup-message {
     font-size: 1rem;
+  }
+}
+
+.complex-map-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin: 4rem auto;
+  flex-wrap: wrap;
+  position: relative;
+  max-width: 1000px;
+}
+
+.location-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(157, 78, 221, 0.2);
+  border-radius: 20px;
+  padding: 1.5rem;
+  width: 280px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.location-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(157, 78, 221, 0.2);
+}
+
+.loc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--genz-purple);
+  padding-bottom: 0.5rem;
+}
+
+.airport-code {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--genz-purple);
+}
+
+.loc-name {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--vintage-brown);
+  font-weight: 600;
+}
+
+.loc-img-box {
+  height: 150px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.loc-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(30%);
+}
+
+.loc-coords {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--vintage-brown);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Map Visualization Center */
+.map-visualization {
+  flex: 1;
+  min-width: 250px;
+  position: relative;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.flight-path-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.distance-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--genz-purple);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(157, 78, 221, 0.5);
+  z-index: 5;
+  animation: pulseBadge 2s infinite;
+}
+
+.dist-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.dist-status {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+@keyframes pulseBadge {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 0 0 rgba(157, 78, 221, 0.7);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.05);
+    box-shadow: 0 0 0 15px rgba(157, 78, 221, 0);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 0 0 rgba(157, 78, 221, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .complex-map-container {
+    flex-direction: column;
+  }
+  .map-visualization {
+    height: 100px;
+    width: 100%;
   }
 }

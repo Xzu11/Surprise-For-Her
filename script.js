@@ -1257,8 +1257,8 @@ class LDRPopup {
   }
 
   init() {
-    // Show popup if LDR period is over (after Dec 23, 2025)
-    const ldrEndDate = new Date("2025-12-24T00:00:00");
+    // Show popup if LDR period is over (after Dec 28, 2025)
+    const ldrEndDate = new Date("2025-12-29T00:00:00");
     const now = new Date();
 
     if (now >= ldrEndDate && !this.hasShown) {
@@ -1535,33 +1535,44 @@ document.addEventListener("DOMContentLoaded", function () {
     timelineObserver.observe(item);
   });
 
-  // Typewriter effect for hero quote
-  const heroQuote = document.querySelector(".hero-quote");
-  if (heroQuote) {
-    const originalText = heroQuote.textContent;
-    heroQuote.textContent = "";
+  // Robust Typewriter Effect
+  function initTypewriter() {
+    const element = document.getElementById("typewriterText");
+    if (!element) return;
 
+    const textToType = element.getAttribute("data-text");
+    element.textContent = ""; // Clear immediately on init
     let charIndex = 0;
-    function typeWriter() {
-      if (charIndex < originalText.length) {
-        heroQuote.textContent += originalText.charAt(charIndex);
+    let isTyping = false;
+
+    function type() {
+      if (charIndex < textToType.length) {
+        element.textContent += textToType.charAt(charIndex);
         charIndex++;
-        setTimeout(typeWriter, 50);
+        setTimeout(type, 50); // Speed of typing
+      } else {
+        // Optional: Remove blinking cursor after typing is done
+        element.style.borderRight = "none";
       }
     }
 
-    // Start typewriter effect after a delay
-    setTimeout(typeWriter, 1000);
-  }
+    // Use IntersectionObserver to start typing only when visible
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !isTyping) {
+            isTyping = true;
+            // Small delay before starting to ensure layout is settled
+            setTimeout(type, 500);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
 
-  // Parallax effect for hero section
-  window.addEventListener("scroll", function () {
-    const scrolled = window.pageYOffset;
-    const hero = document.querySelector(".hero");
-    if (hero) {
-      hero.style.transform = `translateY(${scrolled * 0.5}px)`;
-    }
-  });
+    observer.observe(element);
+  }
 
   // Add active class to nav links on scroll
   const sections = document.querySelectorAll("section");
@@ -1753,6 +1764,8 @@ document.addEventListener("DOMContentLoaded", function () {
   initReadMoreButtons();
 
   initWishCards();
+
+  initTypewriter();
 
   const togetherCounter = new TogetherCounter();
   const ldrPopup = new LDRPopup(musicPlayer);
