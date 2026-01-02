@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dhiya & Naurah's Journey</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;700&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="#" class="logo">D&N</a>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#memories">Memories</a>
+          <a href="#milestones">Milestones</a>
+          <a href="#herwishes">Her Whises</a>
+          <a href="#album">Album</a>
+        </div>
+        <button class="music-toggle">
+          <i class="fas fa-music"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="vintage-title">Dhiya' & Naurah</h1>
+        <p class="subtitle">The Beginning of Our Story</p>
+        <p class="hero-quote">"In the early pages of our story, where every moment was a promise"</p>
+        <!-- Add this in hero section -->
+        <div class="together-counter">
+          <i class="fas fa-heart"></i>
+          <div class="counter-display" id="togetherCounter">
+            <span class="counter-number">00</span>
+            <span class="counter-label">Days</span>
+            <span class="counter-number">00</span>
+            <span class="counter-label">Hours</span>
+            <span class="counter-number">00</span>
+            <span class="counter-label">Minutes</span>
+          </div>
+          <p class="counter-subtitle">Since October 23, 2025</p>
+        </div>
+        <div class="scroll-indicator">
+          <span>Scroll to begin</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aesthetic Music Player -->
+    <div class="aesthetic-player-container">
+      <div class="aesthetic-player" id="aestheticPlayer">
+        <!-- Player Main Controls -->
+        <div class="player-main">
+          <div class="now-playing-info">
+            <div class="song-thumbnail">
+              <i class="fas fa-compact-disc"></i>
+            </div>
+            <div class="song-details-mini">
+              <p class="song-title-mini" id="currentSongTitle">First Day - Coldplay</p>
+              <p class="song-artist-mini" id="currentSongArtist">The First Hello</p>
+            </div>
+          </div>
+
+          <div class="player-controls-mini">
+            <button class="player-btn-mini prev-mini" id="prevSongMini">
+              <i class="fas fa-step-backward"></i>
+            </button>
+            <button class="player-btn-mini play-mini" id="playPauseMini">
+              <i class="fas fa-play"></i>
+            </button>
+            <button class="player-btn-mini next-mini" id="nextSongMini">
+              <i class="fas fa-step-forward"></i>
+            </button>
+          </div>
+
+          <div class="player-extras">
+            <button class="player-extra-btn playlist-btn" id="playlistToggle">
+              <i class="fas fa-list"></i>
+            </button>
+            <button class="player-extra-btn expand-btn" id="expandPlayer">
+              <i class="fas fa-expand-alt"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Expanded Player View (Hidden by default) -->
+        <div class="player-expanded" id="expandedView">
+          <div class="expanded-header">
+            <h3>Now Playing</h3>
+            <button class="close-expanded" id="closeExpanded">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+
+          <div class="album-art">
+            <div class="vinyl-record">
+              <div class="vinyl-hole"></div>
+            </div>
+            <div class="album-cover">
+              <i class="fas fa-heart"></i>
+            </div>
+          </div>
+
+          <div class="expanded-song-info">
+            <h2 class="expanded-song-title" id="expandedSongTitle">First Day</h2>
+            <p class="expanded-song-artist" id="expandedSongArtist">Coldplay</p>
+            <p class="expanded-song-event" id="expandedSongEvent">The First Hello</p>
+          </div>
+
+          <div class="progress-container">
+            <div class="progress-time current-time" id="currentTime">0:00</div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-time total-time" id="totalTime">0:00</div>
+          </div>
+
+          <div class="expanded-controls">
+            <button class="expanded-btn shuffle-btn" id="shuffle">
+              <i class="fas fa-random"></i>
+            </button>
+            <button class="expanded-btn prev-expanded" id="prevExpanded">
+              <i class="fas fa-step-backward"></i>
+            </button>
+            <button class="expanded-btn play-expanded" id="playExpanded">
+              <i class="fas fa-play"></i>
+            </button>
+            <button class="expanded-btn next-expanded" id="nextExpanded">
+              <i class="fas fa-step-forward"></i>
+            </button>
+            <button class="expanded-btn repeat-btn" id="repeat">
+              <i class="fas fa-redo"></i>
+            </button>
+          </div>
+
+          <div class="volume-control-expanded">
+            <i class="fas fa-volume-down"></i>
+            <input type="range" class="volume-slider-expanded" id="volumeSliderExpanded" min="0" max="1" step="0.1" value="0.7" />
+            <i class="fas fa-volume-up"></i>
+          </div>
+        </div>
+
+        <!-- Playlist Modal -->
+        <div class="playlist-modal" id="playlistModal">
+          <div class="playlist-header">
+            <h3>Our Love Story Playlist</h3>
+            <button class="close-playlist" id="closePlaylist">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="playlist-tracks" id="playlistTracks">
+            <!-- Songs will be added dynamically -->
+          </div>
+        </div>
+
+        <audio id="mainAudioPlayer" preload="metadata">
+          <source src="https://assets.codepen.io/4358584/sample1.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </div>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="timeline-section">
+      <div class="section-header">
+        <h2 class="section-title">Our Timeline</h2>
+        <p class="section-subtitle">The moments that defined us</p>
+      </div>
+
+      <div class="timeline-container">
+        <!-- Card 1 -->
+        <div class="timeline-item" data-song="First Day - Coldplay" data-audio="https://assets.codepen.io/4358584/sample1.mp3">
+          <div class="timeline-marker">
+            <div class="marker-circle"></div>
+            <div class="marker-line"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-date">August 2025</div>
+            <div class="timeline-card">
+              <div class="card-image">
+                <img
+                  src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                  alt="First meeting at sunset"
+                  class="timeline-img"
+                />
+                <div class="image-overlay">
+                  <span class="image-caption">The Lake & The First Glimpse</span>
+                </div>
+                <div class="date-badge">August 15</div>
+              </div>
+              <div class="card-content">
+                <div class="card-header">
+                  <h3 class="timeline-title">Membuka Jendela Baru</h3>
+                  <div class="memory-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                  </div>
+                </div>
+                <div class="memory-content">
+                  <p class="timeline-text preview">Di Jumat yang kucinta, lima belas Agustus menjadi penanda, Kala mentari pukul delapan mencoba menyapa, Namun rimbun pepohonan memilih mendekap kita, Di sanalah kisah "Dimensi" bermula.</p>
+                  <div class="full-content">
+                    <p class="timeline-text">
+                      Tepian danau UPN menjadi saksi bisu, Saat kita bernaung dalam panji bernama "Syntax" yang bersatu. Jemari sibuk merangkai kartu, suara menyusun seru, Namun mataku belum benar-benar menemukanmu. Kala itu, kau hanyalah
+                      satu dari sekian wajah, Sekadar rupa yang menebar senyum ramah di tengah riuh rendah. Belum kupahami rahasia di balik lengkung bibirmu yang indah, Belum kusadari ada sosok istimewa yang singgah.
+                    </p>
+                    <p class="timeline-text">
+                      Hingga satu momen jenaka mengukir ingatan, Saat gawaiku tergelincir, menyelam ke gelapnya air dan bebatuan. Aku yang panik mencari di antara keruh yang tak bertuan, Sementara kau ada di sana, merekam bingungku dalam
+                      sebuah keabadian.
+                    </p>
+                    <p class="timeline-text">Dan siapa sangka? Dari panik yang kau rekam hari itu, Kini menjadi awal perjalanan panjangku mengenalmu.</p>
+                    <div class="memory-details">
+                      <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>UPN "VETERAN" Jawa Timur</span>
+                      </div>
+                      <div class="detail-item">
+                        <i class="fas fa-clock"></i>
+                        <span>3:15 PM - 6:30 PM</span>
+                      </div>
+                      <div class="detail-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>syntax</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="timeline-footer">
+                  <button class="song-play-btn" data-index="0">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Play Memory Song</span>
+                  </button>
+                  <button class="read-more-btn">
+                    <span class="read-text">Read</span>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                </div>
+                <div class="memory-tags">
+                  <span class="memory-tag">Beginning</span>
+                  <span class="memory-tag">Nervous</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="timeline-item" data-song="Sunset Lover - Petit Biscuit" data-audio="https://assets.codepen.io/4358584/sample2.mp3">
+          <div class="timeline-marker">
+            <div class="marker-circle"></div>
+            <div class="marker-line"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-date">August 2025</div>
+            <div class="timeline-card">
+              <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Beach sunset" class="timeline-img" />
+                <div class="image-overlay">
+                  <span class="image-caption">Algoritma Rasa di Atap Kota</span>
+                </div>
+                <div class="date-badge">August 25</div>
+              </div>
+              <div class="card-content">
+                <div class="card-header">
+                  <h3 class="timeline-title">Terbelalak di Antara Baris Kode</h3>
+                  <div class="memory-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+                <div class="memory-content">
+                  <p class="timeline-text preview">
+                    Dua puluh lima Agustus, saat isi kepala kita sama-sama bising, Kau datang membawa tanya tentang tugas yang terasa asing. Kutawarkan bahu untuk berpikir, murni tanpa siasat, tanpa niat terselubung, Hanya ingin beban di
+                    pundakmu sedikit terhubung.
+                  </p>
+                  <div class="full-content">
+                    <p class="timeline-text">
+                      Kita menepi ke pinggiran Rungkut, naik ke atap Bento Kopi, Duduk beralas matras yang benangnya mulai tak rapi. Di bawah deru pendingin yang menyejukkan akal, Perlahan kuajarkan kau bahasa mesin, logika yang kekal.
+                    </p>
+                    <p class="timeline-text">
+                      Namun, saat jemari kita sibuk menari di atas papan ketik, Ada satu momen yang membuat waktuku terhenti satu detik. Kala wajahmu tertimpa pendar lampu putih yang terang, Mataku terbelalak, logikaku hilang, hatiku tak
+                      lagi gersang.
+                    </p>
+                    <p class="timeline-text">Di sana, di antara baris "koding" dan cahaya neon yang jatuh, Aku terpaku oleh paras imutmu yang indah secara utuh. Rasa itu tumbuh di ruang hampa, diam-diam mulai bertahta.</p>
+                    <p class="timeline-text">Sejak malam itu, aku menjadi perangkai alasan, Mencari-cari sebab untuk sebuah pertemuan. Walau hanya sekadar bertukar sapa, Melihatmu lagi adalah satu-satunya yang kupinta.</p>
+                    <div class="memory-details">
+                      <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Bento Kopi Rungkut, Surabaya, Jawa Timur</span>
+                      </div>
+                      <div class="detail-item">
+                        <i class="fas fa-temperature-high"></i>
+                        <span>16°C</span>
+                      </div>
+                      <div class="detail-item">
+                        <i class="fas fa-heart"></i>
+                        <span>First I "saw" you</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="timeline-footer">
+                  <button class="song-play-btn" data-index="1">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Play Memory Song</span>
+                  </button>
+                  <button class="read-more-btn">
+                    <span class="read-text">Read</span>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                </div>
+                <div class="memory-tags">
+                  <span class="memory-tag">Study</span>
+                  <span class="memory-tag">Caffe</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="timeline-item" data-song="Fallingforyou - The 1975" data-audio="https://assets.codepen.io/4358584/sample3.mp3">
+          <div class="timeline-marker">
+            <div class="marker-circle"></div>
+            <div class="marker-line"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-date">September 2025</div>
+            <div class="timeline-card">
+              <div class="card-image">
+                <img src="assets/img/20250922_194342.jpg" alt="Coffee shop in rain" class="timeline-img" />
+                <div class="image-overlay">
+                  <span class="image-caption">Malam Itu, Hanya Ada Aku dan Kamu</span>
+                </div>
+                <div class="date-badge">September 22</div>
+              </div>
+              <div class="card-content">
+                <div class="card-header">
+                  <h3 class="timeline-title">Dua Notifikasi dan Riuh Pasar Malam</h3>
+                  <div class="memory-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+                <div class="memory-content">
+                  <p class="timeline-text preview">
+                    Usai badai "Edisi" berlalu, saat lelah menimbun raga, Ada rasa aneh yang tumbuh, menyirami hati yang lama dahaga. Di sela tumpukan tugas yang menyita akal, Keinginanku bertemu denganmu justru semakin menebal.
+                  </p>
+
+                  <div class="full-content">
+                    <p class="timeline-text">
+                      Kukumpulkan segenap nyali, merangkai kata demi kata, Berniat menitip pesan pada gelombang maya yang buta. Ingin mengajakmu lari sejenak, healing dari penat yang mendera, Namun semesta punya kejutan, sebelum sempat
+                      kutekan tombol kirim dengan segera.
+                    </p>
+                    <p class="timeline-text">
+                      Dua notifikasi darimu muncul, menghancurkan duniaku yang tenang, "Dhi, kamu langsung balik tah?" Kalimat sederhana yang membuat nalarku mendadak hilang. Aku linglung, kepedean melambung, mengira kau yang duluan
+                      mengajak, Namun harapan itu surut sejenak, terhalang jadwalku yang esok padat dan tak acak.
+                    </p>
+                    <p class="timeline-text">
+                      Tapi aku tak mau menyerah pada ragu, Esoknya, kuberanikan diri lagi mengetuk pintumu. Mengajakmu ke pasar malam, tempat riuh suara manusia berpesta, Dan jawaban "iya" darimu, seketika membuat hatiku tertata.
+                    </p>
+                    <p class="timeline-text">
+                      Malam itu menjadi saksi paling indah yang pernah kurekam, Di tengah bising pasar, senyummu justru yang paling tajam. Kita berjalan berdua, menanggalkan lelah, menanggalkan beban, Mencipta memori baru di bawah langit
+                      malam yang perlahan berjalan.
+                    </p>
+                    <p class="timeline-text">Bukan lagi sebagai teman satu kelompok "Syntax" yang kaku, Tapi hanya ada aku, dan kamu.</p>
+
+                    <div class="memory-details">
+                      <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Pasar Malam Kodam Brawijaya</span>
+                      </div>
+                      <div class="detail-item">
+                        <i class="fas fa-coffee"></i>
+                        <span>Dimsum Mentai dan Es Matcha yang sempat terjatuh.</span>
+                      </div>
+                      <div class="detail-item">
+                        <i class="fas fa-cloud-rain"></i>
+                        <span>So Shinny</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="timeline-footer">
+                  <button class="song-play-btn" data-index="2">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Play Memory Song</span>
+                  </button>
+                  <button class="read-more-btn">
+                    <span class="read-text">Read</span>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                </div>
+                <div class="memory-tags">
+                  <span class="memory-tag">Shinny Day</span>
+                  <span class="memory-tag">First Love</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="timeline-item" data-song="Winter Wonderland - Michael Bublé" data-audio="https://assets.codepen.io/4358584/sample4.mp3">
+          <div class="timeline-marker">
+            <div class="marker-circle"></div>
+            <div class="marker-line"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-date">October 2025</div>
+            <div class="timeline-card">
+              <div class="card-image">
+                <img src="assets/img/20251005_174643.jpg" alt="Winter festival lights" class="timeline-img" />
+                <div class="image-overlay">
+                  <span class="image-caption">Melawan Lelah Demi Senyummu yang Merekah</span>
+                </div>
+                <div class="date-badge">October 05</div>
+              </div>
+              <div class="card-content">
+                <div class="card-header">
+                  <h3 class="timeline-title">Di Antara Nada Tulus dan Deru Roda</h3>
+                  <div class="memory-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                  </div>
+                </div>
+                <div class="memory-content">
+                  <p class="timeline-text preview">
+                    Empat Oktober, antusiasmu menyala terang, Bercerita tentang Tulus yang ingin kau tonton menjelang petang. Di Ciputra kau ingin berdendang bersama kawan, Menutup perbincangan malam kita dalam angan-angan.
+                  </p>
+                  <div class="full-content">
+                    <p class="timeline-text">
+                      Namun Minggu siang, saat bus membawaku kembali ke Surabaya, Di tengah lelah sisa kerja dan perjalanan yang belum jua peraya, Pukul dua belas, layar gawaiku menyala membawa nama yang kucinta. Kau berkabar lara; temanmu
+                      sakit, rencana konsermu tak lagi nyata.
+                    </p>
+                    <p class="timeline-text">
+                      Duniaku sejenak mematung membaca kesedihanmu, Namun, maafkan aku, ada sorak kecil di sudut hatiku. Ini adalah celah semesta, sebuah tiket untuk menjadi pahlawanmu. Kutawarkan diri, "Biar aku yang antar, jangan biarkan
+                      tiket itu berlalu."
+                    </p>
+                    <p class="timeline-text">
+                      Kau menolak keras, khawatir lelahku masih membebat, Tapi rasa kantukku kalah telak oleh rindu yang hebat. Aku bersikeras, menghapus penat demi melihat senyummu kembali, Dan akhirnya, kau mengangguk, menerima ajakanku
+                      dengan hati-hati.
+                    </p>
+                    <p class="timeline-text">
+                      Momen itu pun tiba, saat aku datang menjemput, Kau turun bak putri kerajaan, membuat napasku tersangkut. Meninggalkan singgasana, melangkah anggun menuju "kuda" bututku, Aku termenung, terpana oleh cantiknya parasmu
+                      yang membelenggu waktu.
+                    </p>
+                    <p class="timeline-text">
+                      Di jalanan, kita merekam tawa dari obrolan tak berarah, Membunuh kaku, mengubahnya menjadi memori yang indah. Dan saat Tulus bernyanyi, kau saksikan panggung dengan mata berbinar, Sementara aku? Aku sibuk menyaksikan
+                      senyummu yang berpijar.
+                    </p>
+                    <p class="timeline-text">Dalam hati aku berbisik penuh harap, Semoga lengkung bibir itu bukan hanya karena lagu yang terucap, Tapi juga karena ada aku, yang setia menemani di setiap tahap.</p>
+                    <p class="timeline-text">
+                      Malam itu ditutup dengan kita yang sempat tersesat, Mencari "kereta kencana" di parkiran yang luas dan padat. Lalu kembali singgah ke pasar malam, tempat kenangan kita berlabuh, Menghabiskan sisa waktu dengan bahagia
+                      yang tumbuh utuh.
+                    </p>
+
+                    <div class="memory-details">
+                      <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Pakuwon Mall Surabaya</span>
+                      </div>
+                      <div class="detail-item">
+                        <i class="fas fa-snowflake"></i>
+                        <span>29°C</span>
+                      </div>
+                      <div class="detail-item">
+                        <i class="fas fa-mug-hot"></i>
+                        <span>"Rupanya, nada yang kau lantunkan, Adalah sandi rasa yang kau sembunyikan."</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="timeline-footer">
+                  <button class="song-play-btn" data-index="3">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Play Memory Song</span>
+                  </button>
+                  <button class="read-more-btn">
+                    <span class="read-text">Read</span>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                </div>
+                <div class="memory-tags">
+                  <span class="memory-tag">Event</span>
+                  <span class="memory-tag">Happines</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="timeline-item" data-song="Perfect - Ed Sheeran" data-audio="https://assets.codepen.io/4358584/sample1.mp3">
+          <div class="timeline-marker">
+            <div class="marker-circle"></div>
+            <div class="marker-line"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-date">October 2025</div>
+            <div class="timeline-card">
+              <div class="card-image">
+                <img src="assets/img/20251021_210520.jpg" alt="Valentine's dinner" class="timeline-img" />
+                <div class="image-overlay">
+                  <span class="image-caption">Moonlight Confession & The Cliffhanger</span>
+                </div>
+                <div class="date-badge">October 21</div>
+              </div>
+              <div class="card-content">
+                <div class="card-header">
+                  <h3 class="timeline-title">Di Bawah Bulan, Menanti Jawaban di Tunjungan</h3>
+                  <div class="memory-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+                <div class="memory-content">
+                  <p class="timeline-text preview">
+                    Roda waktu berputar, tak selamanya jalan kita bertabur tawa, Sempat hadir kepahitan, saat aku alpa menjaga rasa. Meski belum terikat janji, aku pernah menoreh kecewa, Membiarkanmu cemburu, menyimpan pilu sendirian tanpa
+                    bersuara, Saat waktuku yang berharga justru kuberikan pada yang lainnya.
+                  </p>
+                  <div class="full-content">
+                    <p class="timeline-text">
+                      Namun, maaf dan rindu itu menuntunku kembali padamu. Dua puluh satu Oktober, pukul delapan malam yang syahdu, Sinar rembulan membuncah, menerangi segala sisi dengan restu. Usai kita berkeliling ria, mengantar bahagia
+                      ke ambang pintu, Tibalah kita di depan singgasana tempatmu berlabuh.
+                    </p>
+                    <p class="timeline-text">
+                      Di sana, setelah perbincangan remeh yang sebenarnya tak perlu, Kukumpulkan serpihan nyali, melawan detak jantung yang memburu. Kukeluarkan seikat bunga, saksi bisu niatku yang satu. Dengan wajah menahan malu,
+                      kuberanikan diri merayu:
+                    </p>
+                    <p class="timeline-text">"Maukah kamu jadi pacarku? Menjadi teman berprosesku, Serta pendamping dalam setiap langkah hidupku?"</p>
+                    <p class="timeline-text">Kulihat senyummu merekah lebar, indah tak tertahankan, Wajahmu merona, tersipu malu dalam salah tingkah yang kau tahan. Harapanku melambung tinggi, mengira "iya" akan segera kau ucapkan.</p>
+                    <p class="timeline-text">Namun, satu kalimatmu mendadak meruntuhkan duniaku, "Aku mau kasih jawabannya besok, waktu di Tunjungan."</p>
+                    <p class="timeline-text">
+                      Hancur, lebur, duniaku rasanya berhenti berputar saat itu juga. Seolah ditolak, namun senyummu memberi isyarat yang berbeda. Sepanjang jalan pulang, kalimat itu terus menggema di kepala, Memaksaku menunggu esok hari,
+                      dalam gelisah dan harap yang tak ada jeda.
+                    </p>
+                    <div class="memory-details">
+                      <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Kost Ar-Rahman Rungkut, Surabaya, Jawa Timur</span>
+                      </div>
+                      <div class="detail-item">
+                        <i class="fas fa-music"></i>
+                        <span>seikat bunga yang palsu, namun membawa perasaan yang tulus.</span>
+                      </div>
+                      <div class="detail-item">
+                        <i class="fas fa-gift"></i>
+                        <span>a bucket of flower</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="timeline-footer">
+                  <button class="song-play-btn" data-index="4">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Play Memory Song</span>
+                  </button>
+                  <button class="read-more-btn">
+                    <span class="read-text">Read</span>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                </div>
+                <div class="memory-tags">
+                  <span class="memory-tag">Surprise</span>
+                  <span class="memory-tag">Romantic</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="timeline-item" data-song="Can't Help Falling in Love - Elvis Presley" data-audio="https://assets.codepen.io/4358584/sample2.mp3">
+          <div class="timeline-marker">
+            <div class="marker-circle"></div>
+            <div class="marker-line"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-date">October 2025</div>
+            <div class="timeline-card">
+              <div class="card-image">
+                <img src="assets/img/20251023_170257.jpg" alt="Mountain sunrise" class="timeline-img" />
+                <div class="image-overlay">
+                  <span class="image-caption">The Grand Finale — "Yes, I Do"</span>
+                </div>
+                <div class="date-badge">October 23</div>
+              </div>
+              <div class="card-content">
+                <div class="card-header">
+                  <h3 class="timeline-title">"Iya, Aku Mau" di Tepi Jalan Tunjungan</h3>
+                  <div class="memory-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+                <div class="memory-content">
+                  <p class="timeline-text preview">
+                    Dua hari berlalu bagai ribuan tahun yang melambat, Dari tanggal dua puluh satu hingga dua puluh tiga, waktuku tersendat. Dalam setiap detik yang merayap, benakku riuh bertanya: "Apa jawabannya? Akankah rasa ini bermuara
+                    atau sirna?"
+                  </p>
+                  <div class="full-content">
+                    <p class="timeline-text">
+                      Tibalah hari penentuan, kembali kupacu "kuda besi" tuaku, Menjemputmu di singgasana, tempat biasa hatiku tertuju. Saat kau melangkah keluar dengan pakaian terbaikmu, Sekali lagi aku terpana, lumpuh oleh elok parasmu.
+                      Sepanjang jalan, canda tawa kita memang terdengar hangat, Namun jauh di lubuk hati, takut akan penolakan masih melekat erat.
+                    </p>
+                    <p class="timeline-text">
+                      Kota Tua menyambut kita dengan megah klasiknya yang abadi, Di sanalah satu isyarat memecah ragu yang menjadi-jadi. Untuk pertama kalinya, kau genggam tanganku dengan penuh keyakinan, Seolah memberitahu bahwa hatimu pun
+                      punya tujuan yang sejalan.
+                    </p>
+                    <p class="timeline-text">
+                      Senja berganti malam, selepas Maghrib kita susuri Tunjungan, Menyimpan tawa dalam lembar photobooth, menikmati rasa di Pasar Tunjungan. Namun bagiku malam ini butuh lebih dari sekadar kenangan, Kucari seikat bunga
+                      terbaik, kurekatkan romansa dalam genggaman.
+                    </p>
+                    <p class="timeline-text">
+                      Lalu kita menepi, pada sebuah bangku kecil di pinggir jalan yang ramai, Di tengah hiruk pikuk kota, duniaku mendadak damai. Kuserahkan bunga itu, kuulangi tanya yang sempat kau gantungkan, Menanti vonis dari bibirmu
+                      dengan penuh harapan.
+                    </p>
+                    <p class="timeline-text">Dan semesta akhirnya bersorak, Saat suaramu lembut berucap: "Iya, aku mau."</p>
+                    <p class="timeline-text">
+                      Tiga kata itu menjadi mantra yang terus menggema, Menghapus segala takut, menyisakan bahagia yang paripurna. Malam itu berakhir dengan sempurna saat kuantar kau kembali, Di depan singgasana, pelukan hangatmu menjadi
+                      hadiah terindah hari ini.
+                    </p>
+                    <div class="memory-details">
+                      <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Tunjungan Plaza, Surabaya, Jawa Timur</span>
+                      </div>
+                      <div class="detail-item">
+                        <i class="fas fa-hiking"></i>
+                        <span>Photobooth and dinner.</span>
+                      </div>
+                      <div class="detail-item">
+                        <i class="fas fa-sun"></i>
+                        <span>Confession at 7:39 PM</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="timeline-footer">
+                  <button class="song-play-btn" data-index="5">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Play Memory Song</span>
+                  </button>
+                  <button class="read-more-btn">
+                    <span class="read-text">Read</span>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                </div>
+                <div class="memory-tags">
+                  <span class="memory-tag">Surprise</span>
+                  <span class="memory-tag">Romantic</span>
+                  <span class="memory-tag">Fall in you</span>
+                  <span class="memory-tag">Promise</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="timeline-item" data-song="Can't Help Falling in Love - Elvis Presley" data-audio="https://assets.codepen.io/4358584/sample2.mp3">
+          <div class="timeline-marker">
+            <div class="marker-circle"></div>
+            <div class="marker-line"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-date">December 2025</div>
+            <div class="timeline-card">
+              <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Mountain sunrise" class="timeline-img" />
+                <div class="image-overlay">
+                  <span class="image-caption">Guruh di Langit, Gemuruh di Hati</span>
+                </div>
+                <div class="date-badge">December 23</div>
+              </div>
+              <div class="card-content">
+                <div class="card-header">
+                  <h3 class="timeline-title">Di Antara Banjir Surabaya dan Sunyinya Pintu Kost</h3>
+                  <div class="memory-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                </div>
+                <div class="memory-content">
+                  <p class="timeline-text preview">
+                    Angkasa Surabaya meredup, menitipkan lara yang belum terbaca, Kala "EAS" dan mendung beradu dalam hitungan jam yang tersisa. Kupinta kau melangkah lebih awal sebelum langit menumpahkan duka, Namun waktu seolah
+                    berkhianat, menjebakmu dalam ruang yang hampa.
+                  </p>
+                  <div class="full-content">
+                    <p class="timeline-text">
+                      Satu lewat lima puluh, hujan turun tanpa sempat kita sapa, Lautan aspal setinggi mata kaki, kita terjang dalam kepanikan yang nyata. Aku yang marah, hatiku bergemuruh lebih hebat dari guntur di udara, Bukan karena
+                      benci, tapi karena takut perpisahan kita akan terburu-buru saja. Kau terdiam di belakangku, memeluk dingin dan rasa bersalah yang dalam, Di atas roda yang membelah banjir, komunikasi kita sesaat tenggelam.
+                    </p>
+                    <p class="timeline-text">Hingga terminal menjadi titik henti, tempat jemari kita harus terlepas, Meninggalkan sesak yang menggantung, di antara deru mesin yang bergegas.</p>
+                    <p class="timeline-text">
+                      Malamnya, sunyi mulai bicara lewat layar gawai yang berpijar, Amarahku luruh, berubah menjadi sesal yang membuat jantung bergetar. Kutumpahkan segala rasa; tentang keberuntunganku memilikimu, Tentang betapa berartinya
+                      sosokmu di setiap detik nafasku. "Aku merasa ditinggal," bisikku pada maya dengan air mata yang jatuh, Namun kau membalas dengan janji, bahwa kau akan kembali secara utuh.
+                    </p>
+                    <p class="timeline-text">
+                      Lalu rindu menuntunku pada langkah yang tak berarah, Kembali ke depan kostmu, mencari bayangmu yang kini telah berpindah. Kupotret gerbang yang terkunci, kukirim pesan seolah kau masih di sana, "Aku di depan, Bub,"
+                      ujarku, mencoba menipu rasa sepi yang fana. Kau meratap dalam balasan, menyadari raga tak lagi bisa saling mendekap, Kita tutup hari dengan sayang, di bawah langit LDR yang perlahan menetap.
+                    </p>
+                    <p class="timeline-text">
+                      Kini, dari Magetan ke Cilegon, biarkan jarak ini merawat setia, Meski hanya lewat kata, cintaku padamu takkan pernah kehilangan cahaya. Satu bulan empat hari mungkin terasa lama untuk kita lewati, Namun setiap detik
+                      rindu ini, adalah bukti kau satu-satunya penghuni hati.
+                    </p>
+                    <p class="timeline-text">
+                      Satu bulan empat hari mungkin terasa seperti ribuan purnama, Waktu yang panjang untuk sebuah rindu yang kian menggema. Namun bagiku, setiap detiknya adalah doa yang terucap tulus, Bahwa rasa ini takkan pernah terkikis,
+                      takkan pernah terputus. Jarak ini bukanlah jurang yang memisahkan kita dalam sepi, Melainkan jembatan yang menguji seberapa kuat janji di dalam hati. Sebab setiap debar yang kurasa, setiap sesak yang menghampiri,
+                      Adalah bukti abadi bahwa hanya kaulah satu-satunya penghuni hati. Tunggulah aku di ujung waktu liburan ini, Karena kembali padamu adalah satu-satunya rencana yang paling kunanti."
+                    </p>
+                    <div class="memory-details">
+                      <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Terminal Bungurasih, Surabaya, Jawa Timur</span>
+                      </div>
+                      <div class="detail-item">
+                        <i class="fas fa-hiking"></i>
+                        <span>Mengantar Engkau Pulang.</span>
+                      </div>
+                      <div class="detail-item">
+                        <i class="fas fa-sun"></i>
+                        <span>2:50 PM</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="timeline-footer">
+                  <button class="song-play-btn" data-index="5">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Play Memory Song</span>
+                  </button>
+                  <button class="read-more-btn">
+                    <span class="read-text">Read</span>
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                </div>
+                <div class="memory-tags">
+                  <span class="memory-tag">Sad</span>
+                  <span class="memory-tag">Dramatic</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memories Gallery -->
+    <section id="memories" class="gallery-section">
+      <div class="section-header">
+        <h2 class="section-title">Memory Lane</h2>
+        <p class="section-subtitle">Captured moments in time</p>
+      </div>
+
+      <div class="gallery-container">
+        <div class="gallery-item">
+          <div class="gallery-image">Smile</div>
+          <div class="gallery-caption">That genuine smile</div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-image">Adventure</div>
+          <div class="gallery-caption">Our first adventure</div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-image">Quiet</div>
+          <div class="gallery-caption">Quiet moments</div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-image">Celebration</div>
+          <div class="gallery-caption">Small celebrations</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Milestones -->
+    <section id="milestones" class="milestones-section">
+      <div class="section-header">
+        <h2 class="section-title">Milestones</h2>
+        <p class="section-subtitle">Every step was a treasure</p>
+      </div>
+
+      <div class="milestones-container">
+        <div class="milestone-card">
+          <div class="milestone-icon">📍</div>
+          <h3>First Date</h3>
+          <p>September 22, 2025</p>
+          <p class="milestone-desc">The first we go out and just two of us.</p>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-icon">💌</div>
+          <h3>First Letter</h3>
+          <p>October 21, 2025</p>
+          <p class="milestone-desc">Handwritten words that said everything i feel.</p>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-icon">🌅</div>
+          <h3>First Sunset</h3>
+          <p>October 17, 2025</p>
+          <p class="milestone-desc">Watching dawn break together.</p>
+        </div>
+        <div class="milestone-card">
+          <div class="milestone-icon">🤝</div>
+          <h3>Spend Time Together</h3>
+          <p>November 17, 2025</p>
+          <p class="milestone-desc">When the worlds like just only ours.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Her Wishes Section -->
+    <section id="herwishes" class="wishes-section">
+      <div class="section-header">
+        <h2 class="section-title">Her Wishes</h2>
+        <p class="section-subtitle">Heartfelt dreams and promises</p>
+      </div>
+
+      <div class="wishes-container">
+        <!-- Wish Card 1 -->
+        <div class="wish-card">
+          <div class="wish-card-inner">
+            <div class="wish-image">
+              <img src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Together forever" class="wish-img" />
+              <div class="wish-image-overlay">
+                <div class="wish-date">
+                  <i class="fas fa-calendar-alt"></i>
+                  <span>Forever</span>
+                </div>
+                <div class="wish-time">
+                  <i class="fas fa-clock"></i>
+                  <span>Always</span>
+                </div>
+              </div>
+              <div class="heart-sticker">
+                <i class="fas fa-heart"></i>
+              </div>
+            </div>
+
+            <div class="wish-content">
+              <div class="wish-header">
+                <h3 class="wish-title">Eternal Love</h3>
+                <div class="wish-status">
+                  <span class="status-badge">In Progress</span>
+                </div>
+              </div>
+
+              <div class="wish-preview">
+                <p class="wish-text">"I hope you always and forever with me, with all your love and my love, I hope our love stays 100% to infinity like forever and always together..."</p>
+              </div>
+
+              <div class="wish-full">
+                <div class="wish-full-content">
+                  <p class="wish-text">"I hope you always and forever with me, with all your love and my love, I hope our love stays 100% to infinity like forever and always together."</p>
+                  <p class="wish-text">
+                    "I hope we both learn from past mistakes and those yet to come, and through those mistakes, may we become even closer like a stamp on an envelope. God willing, in the future, we won't argue or fight much, and Allah
+                    permits us to always be together with happiness, mutual belonging, affection, and love."
+                  </p>
+                  <p class="wish-text">"I hope we're soulmates until Jannah, Aamiin."</p>
+                  <div class="wish-metadata">
+                    <div class="metadata-item">
+                      <i class="fas fa-heartbeat"></i>
+                      <span>Priority: Highest</span>
+                    </div>
+                    <div class="metadata-item">
+                      <i class="fas fa-praying-hands"></i>
+                      <span>Status: Praying Together</span>
+                    </div>
+                    <div class="metadata-item">
+                      <i class="fas fa-infinity"></i>
+                      <span>Duration: Eternal</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wish-footer">
+                <button class="wish-read-more">
+                  <i class="fas fa-book-open"></i>
+                  <span>Read Her Wish</span>
+                </button>
+                <div class="wish-reaction">
+                  <button class="reaction-btn">
+                    <i class="fas fa-heart"></i>
+                    <span>48</span>
+                  </button>
+                  <button class="reaction-btn">
+                    <i class="fas fa-hands-praying"></i>
+                    <span>Aamiin</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="wish-tags">
+                <span class="wish-tag">Forever</span>
+                <span class="wish-tag">Soulmate</span>
+                <span class="wish-tag">Jannah</span>
+                <span class="wish-tag">Growth</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wish-watermark">
+            <i class="fas fa-feather-alt"></i>
+            <span>From Her Heart</span>
+          </div>
+        </div>
+
+        <!-- Wish Card 2 (Placeholder for future wishes) -->
+        <div class="wish-card">
+          <div class="wish-card-inner">
+            <div class="wish-image">
+              <img src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Future Wish" class="wish-img" />
+              <div class="wish-image-overlay">
+                <div class="wish-date">
+                  <i class="fas fa-calendar-alt"></i>
+                  <span>Coming Soon</span>
+                </div>
+              </div>
+              <div class="heart-sticker">
+                <i class="fas fa-heart"></i>
+              </div>
+            </div>
+
+            <div class="wish-content">
+              <div class="wish-header">
+                <h3 class="wish-title">More Wishes to Come</h3>
+                <div class="wish-status">
+                  <span class="status-badge">Future</span>
+                </div>
+              </div>
+
+              <div class="wish-preview">
+                <p class="wish-text">This space is reserved for more beautiful wishes from her heart. As your journey continues, more dreams and promises will be added here.</p>
+              </div>
+
+              <div class="wish-footer">
+                <button class="wish-read-more" disabled>
+                  <i class="fas fa-lock"></i>
+                  <span>More Wishes Coming</span>
+                </button>
+              </div>
+
+              <div class="wish-tags">
+                <span class="wish-tag">Future</span>
+                <span class="wish-tag">Dreams</span>
+                <span class="wish-tag">Hope</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wish-watermark">
+            <i class="fas fa-sparkles"></i>
+            <span>To Be Continued</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Album Section -->
+    <section id="album" class="album-section">
+      <div class="section-header">
+        <h2 class="section-title">Our Photo Album</h2>
+        <p class="section-subtitle">86 precious moments captured in time</p>
+        <div class="album-stats">
+          <div class="stat-item">
+            <i class="fas fa-images"></i>
+            <span>86 Photos</span>
+          </div>
+          <div class="stat-item">
+            <i class="fas fa-heart"></i>
+            <span>Unforgettable Memories</span>
+          </div>
+          <div class="stat-item">
+            <i class="fas fa-calendar-alt"></i>
+            <span>2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="album-controls">
+        <div class="view-options">
+          <button class="view-btn active" data-view="grid">
+            <i class="fas fa-th-large"></i>
+            Grid
+          </button>
+          <button class="view-btn" data-view="masonry">
+            <i class="fas fa-th"></i>
+            Masonry
+          </button>
+          <button class="view-btn" data-view="carousel">
+            <i class="fas fa-sliders-h"></i>
+            Slideshow
+          </button>
+        </div>
+
+        <div class="album-filter">
+          <select class="filter-select" id="albumFilter">
+            <option value="all">All Photos</option>
+            <option value="together">Together</option>
+            <option value="travel">Travel</option>
+            <option value="celebration">Celebrations</option>
+            <option value="casual">Casual</option>
+            <option value="special">Special Moments</option>
+            <option value="favorites">Favorites</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Photo Grid -->
+      <div class="photo-grid" id="photoGrid">
+        <!-- Photos will be loaded dynamically -->
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <button class="page-btn prev-btn">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="page-numbers">
+          <!-- Page numbers will be generated dynamically -->
+        </div>
+        <button class="page-btn next-btn">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Photo Counter -->
+      <div class="photo-counter"><span id="currentPhotos">1-12</span> of <span id="totalPhotos">86</span> photos</div>
+
+      <!-- Lightbox Modal -->
+      <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+          <button class="lightbox-close">
+            <i class="fas fa-times"></i>
+          </button>
+          <button class="lightbox-nav prev-photo">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <div class="lightbox-image-container">
+            <img src="" alt="" class="lightbox-image" />
+            <div class="lightbox-info">
+              <h3 class="lightbox-title"></h3>
+              <p class="lightbox-date"></p>
+              <p class="lightbox-desc"></p>
+            </div>
+          </div>
+          <button class="lightbox-nav next-photo">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+        <div class="lightbox-thumbnails">
+          <!-- Thumbnails will be loaded dynamically -->
+        </div>
+      </div>
+
+      <!-- Memory Quote -->
+      <div class="album-quote">
+        <i class="fas fa-quote-left"></i>
+        <p>"Every photograph is a memory waiting to be remembered, a story waiting to be told."</p>
+        <i class="fas fa-quote-right"></i>
+      </div>
+    </section>
+
+    <!-- LDR Map Section -->
+    <section class="ldr-map-section">
+      <div class="section-header">
+        <h2 class="section-title">Distance Conquered</h2>
+        <p class="section-subtitle">From Magetan to Cilegon, our love remained constant</p>
+      </div>
+
+      <div class="map-container">
+        <div class="map-visual">
+          <!-- Map points -->
+          <div class="map-point cilegon">
+            <i class="fas fa-map-marker-alt"></i>
+            <span class="map-label">Cilegon</span>
+          </div>
+
+          <div class="map-line">
+            <div class="map-dot" style="--i: 1"></div>
+            <div class="map-dot" style="--i: 2"></div>
+            <div class="map-dot" style="--i: 3"></div>
+            <div class="map-dot" style="--i: 4"></div>
+            <div class="map-dot" style="--i: 5"></div>
+            <div class="map-dot" style="--i: 6"></div>
+          </div>
+
+          <div class="map-point magetan">
+            <i class="fas fa-map-marker-alt"></i>
+            <span class="map-label">Magetan</span>
+          </div>
+        </div>
+
+        <div class="map-quote">
+          <i class="fas fa-quote-left"></i>
+          <p>"Distance tried to keep us apart, but love kept us closer."</p>
+          <i class="fas fa-quote-right"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-logo">D&N</div>
+        <p class="footer-quote">"To the beginning of forever, documented one day at a time."</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="https://open.spotify.com/playlist/5fiT0cHAp1gLoYZmpBNJQP?si=ef10ba9cac764271"><i class="fab fa-spotify"></i></a>
+          <a href="#"><i class="fas fa-heart"></i></a>
+        </div>
+        <p class="footer-copyright">© 2025 - 2026 Dhiya & Naurah's Journey. All memories preserved.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <!-- LDR Conquered Popup -->
+    <div class="ldr-popup" id="ldrPopup">
+      <div class="popup-content">
+        <button class="popup-close" id="closePopup">
+          <i class="fas fa-times"></i>
+        </button>
+
+        <div class="popup-heart">
+          <i class="fas fa-heart"></i>
+        </div>
+
+        <h2 class="popup-title">Welcome Back, Bub!</h2>
+
+        <div class="popup-message">
+          <p>The distance between Magetan and Cilegon is now <span class="highlight">0km</span>.</p>
+          <p>I'm so glad you're back in Surabaya!</p>
+        </div>
+
+        <div class="popup-confetti">
+          <i class="fas fa-heart"></i>
+          <i class="fas fa-heart"></i>
+          <i class="fas fa-heart"></i>
+        </div>
+
+        <button class="popup-btn" id="playSpecialSong">
+          <i class="fas fa-music"></i>
+          Play Our LDR Song
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
